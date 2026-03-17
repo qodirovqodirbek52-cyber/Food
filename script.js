@@ -1,127 +1,118 @@
 
 const product = {
     plainBurger: {
-        name: 'GAMBURGER',
+        name: "GAMBURGER",
         price: 10000,
         kcall: 400,
         amount: 0,
-        CalcSum() {
+        get clacSum() {
             return this.price * this.amount
         },
-        CalcKcall() {
+        get calcKcall() {
             return this.kcall * this.amount
         }
     },
-    freshBurger: {
-        name: 'GAMBURGER FRESH',
+        freshBurger: {
+        name: "GAMBURGER FRESH",
         price: 20500,
         kcall: 600,
         amount: 0,
-        CalcSum() {
+        get clacSum() {
             return this.price * this.amount
         },
-        CalcKcall() {
+        get calcKcall() {
             return this.kcall * this.amount
         }
     },
-    freshCombo: {
-        name: 'FRESH COMBO',
+        freshCombo: {
+        name: "FRESH COMBO",
         price: 31900,
         kcall: 800,
         amount: 0,
-        CalcSum() {
+        get clacSum() {
             return this.price * this.amount
         },
-        CalcKcall() {
+        get calcKcall() {
             return this.kcall * this.amount
         }
-    }
+    },
 }
 
-// console.log(product);
+// console.log(product.plainBurger);
 
-let btn = document.querySelectorAll('.main__product-btn')
+let btns = document.querySelectorAll(".main__product-btn")
 
 // console.log(btn.length);
 
-for (let i = 0; i < btn.length; i++) {
-    
-    let btnI = btn[i];
+btns.forEach((btn) => {
+    // console.log(btn);
+    btn.addEventListener("click", function() {
+        // console.log(this.closest(".main__product").getAttribute("id"));
 
-    btnI.addEventListener('click', function() {
-
-        // console.log(this.closest('.main__product').getAttribute('id'));
-
-        prepere(this)
+        person(this)
     })
-}
+})
+
+function person(el) {
+    // console.log(el.closest(".main__product").getAttribute("id"));
+    let parent = el.closest(".main__product")
+    let parentId = parent.getAttribute("id")
+    // console.log(parentId)
 
 
-function prepere(el) {
+    let num = parent.querySelector(".main__product-num")
+    let price = parent.querySelector(".main__product-price span")
+    let kcall = parent.querySelector(".main__product-kcall span")
 
-    let parent = el.closest('.main__product');
-    let parentID = parent.getAttribute('id');
+    let sym = el.getAttribute("data-symbol")
 
-    // console.log(parentID);
+    let amount = product[parentId].amount;
 
-    let num = parent.querySelector('.main__product-num');
-    let price = parent.querySelector('.main__product-price span');
-    let kcall = parent.querySelector('.main__product-kcall span');
 
-    let sym = el.getAttribute('data-symbol');
-
-    let amount = product[parentID].amount
-
-    // console.log(num);
-
-    if(sym == '+' && amount < 10) {
-       amount++
-    } else if(sym == '-' && amount > 0) {
+    if(sym == "+" && amount < 10) {
+        amount++
+    } else if(sym == "-" && amount >0){
         amount--
     }
 
-    num.innerHTML = amount;
+    num.textContent = amount
 
-    product[parentID].amount = amount;
-
-    price.innerHTML = product[parentID].CalcSum()
-    kcall.innerHTML = product[parentID].CalcKcall()
-
+    product[parentId].amount = amount
+    price.textContent = product[parentId].clacSum
+    kcall.textContent = product[parentId].calcKcall
 }
 
+let addCart = document.querySelector(".addCart")
+let receipt = document.querySelector(".receipt")
+let receiptWindow = document.querySelector(".receipt__window")
+let receiptWindowOut = document.querySelector(".receipt__window-out")
+let =receiptWindowBtn = document.querySelector(".receipt__window-btn")
 
 
-let addCart = document.querySelector('.addCart');
-let receipt = document.querySelector('.receipt');
-let receiptWindow = receipt.querySelector('.receipt__window');
-let receiptWindowOut = receipt.querySelector('.receipt__window-out');
-let receiptWindowBtn = receipt.querySelector('.receipt__window-btn');
-
-addCart.addEventListener('click', function() {
-    receipt.style.display = 'flex';
+addCart.addEventListener("click", function() {
+    receipt.style.display = "flex"
 
     setTimeout(() => {
-        receipt.style.opacity = '1'
-        receiptWindow.style.top = '10%'
+        receipt.style.opacity = "1"
+        receiptWindow.style.top = "10%"
+    }, 500)
 
-    }, 200)
 
-    let menu = `Your cart:\n\n`;
-    let totalPrice = 0;
-    let totalKcall = 0;
-
+    let menu = `Your cart:\n\n`
+    let totaPrice = 0;
+    let totaKcall = 0;
 
     for (const key in product) {
-            if(product[key].amount) {
-            menu = menu + `${product[key].name} ${product[key].amount} dona\n`
-            totalPrice = totalPrice + product[key].CalcSum()
-            totalKcall = totalKcall + product[key].CalcKcall()
-            }
+        if(product[key].amount) {
+            menu += `${product[key].name} ${product[key].amount} dona\n`
+            totaPrice += product[key].clacSum
+            totaKcall += product[key].calcKcall
+        }
+
     }
+    receiptWindowOut.textContent = `${menu}\nTotal price: ${totaPrice}\nColories ${totaKcall}`
+})
 
-    receiptWindowOut.innerHTML = `${menu}\n Total price: ${totalPrice}\n Colories: ${totalKcall}`
-}) 
-
-receiptWindowBtn.addEventListener('click', function() {
+receiptWindowBtn.addEventListener("click", function() {
     location.reload()
 })
